@@ -25,9 +25,32 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <Button
-            android:id="@+id/button"
+            android:id="@+id/upgrade"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:text="Button" />
+            android:text="Mejoras" />
     </LinearLayout>
+
+    <ImageView
+        android:id="@+id/player"
+        android:layout_width="229dp"
+        android:layout_height="236dp"
+        android:layout_marginTop="100dp"
+        app:layout_constraintBottom_toTopOf="@+id/barraBaja"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/idle_0" />
+
+    <ImageView
+        android:id="@+id/dummy"
+        android:scaleX="-1"
+        android:layout_width="160dp"
+        android:layout_height="144dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintBottom_toBottomOf="@+id/player"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.725"
+        app:layout_constraintStart_toStartOf="@+id/player"
+        app:srcCompat="@drawable/dummy_idle_0" />
 </androidx.constraintlayout.widget.ConstraintLayout>
