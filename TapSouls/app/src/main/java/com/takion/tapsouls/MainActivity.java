@@ -34,14 +34,10 @@ public class MainActivity extends AppCompatActivity {
         jugar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                SharedPreferences prefs = getSharedPreferences("datos_juego", MODE_PRIVATE); // crea el archivo sino existe
-                String guardado = prefs.getString("nombre_usuario", null); // si es null pide nombre
-
-                if(guardado != null){
+                JugadorDAO dao = new JugadorDAO(MainActivity.this);
+                if (dao.existeJugador()) { // le pregunto a JugadorDAO si existe el jugador
                     startActivity(new Intent(MainActivity.this, GameActivity.class));
-                }
-                else
-                {
+                } else {
                     startActivity(new Intent(MainActivity.this, NombreActivity.class));
                 }
             }// on click
