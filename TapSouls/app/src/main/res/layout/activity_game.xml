@@ -11,6 +11,7 @@
         android:id="@+id/barraBaja"
         android:layout_width="435dp"
         android:layout_height="85dp"
+        android:background="#3F4552"
         android:scaleType="fitXY"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -18,17 +19,30 @@
         app:srcCompat="@drawable/menu_base" />
 
     <LinearLayout
-        android:layout_width="139dp"
-        android:layout_height="78dp"
-        android:orientation="vertical"
+        android:layout_width="407dp"
+        android:layout_height="83dp"
+        android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
         <Button
             android:id="@+id/upgrade"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#8A6D4B"
+            android:textColor="#FFF3E0"
             android:text="Mejoras" />
+
+        <Button
+            android:id="@+id/btnBosses"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#8A6D4B"
+            android:textColor="#FFF3E0"
+            android:text="Bosses" />
+
     </LinearLayout>
 
     <ImageView
@@ -53,4 +67,83 @@
         app:layout_constraintHorizontal_bias="0.725"
         app:layout_constraintStart_toStartOf="@+id/player"
         app:srcCompat="@drawable/dummy_idle_0" />
+
+    <TextView
+        android:drawableStart="@drawable/oro"
+        android:drawablePadding="2dp"
+        android:id="@+id/txtOro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/pixelify_sans_semibold"
+        android:text="0"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/menuMejoras"
+        android:layout_width="324dp"
+        android:layout_height="501dp"
+        android:background="#21272D"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/barraBaja"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.495"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.58">
+
+        <Button
+            android:id="@+id/btnMejorasCerrar"
+            android:layout_width="61dp"
+            android:layout_height="52dp"
+            android:layout_gravity="right"
+            android:text="X"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/txtVmenuMejora"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Mejoras"
+            android:textColor="#FFC107"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/txtVmejorasAfilar"
+            android:layout_width="115dp"
+            android:layout_height="22dp"
+            android:layout_gravity="left"
+            android:text="Afilar"
+            android:textColor="#FFC107"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnMejorasAfilar"
+            android:layout_width="206dp"
+            android:layout_height="51dp"
+            android:text="Mejorar" />
+
+        <TextView
+            android:id="@+id/txtVmejorasCritico"
+            android:layout_width="match_parent"
+            android:layout_height="22dp"
+            android:layout_gravity="left"
+            android:text="Critico +"
+            android:textColor="#FFC107"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnMejorasCritico"
+            android:layout_width="203dp"
+            android:layout_height="51dp"
+            android:text="Mejorar" />
+
+    </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

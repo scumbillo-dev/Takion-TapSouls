@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".BossActivity">
+
+    <ImageView
+        android:id="@+id/boss"
+        android:layout_width="177dp"
+        android:layout_height="161dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.931"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/boss_idle_0" />
+
+    <ImageView
+        android:id="@+id/playerBoss"
+        android:layout_width="229dp"
+        android:layout_height="236dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.346"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.498"
+        app:srcCompat="@drawable/idle_0" />
+
+    <TextView
+        android:id="@+id/txtPlayerHp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="128dp"
+        android:text="playerHP"
+        android:textColor="#4CF840"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/playerBoss"
+        app:layout_constraintEnd_toEndOf="@+id/playerBoss"
+        app:layout_constraintHorizontal_bias="0.535"
+        app:layout_constraintStart_toStartOf="@+id/playerBoss" />
+
+    <TextView
+        android:id="@+id/txtBossHp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="bossHP"
+        android:textColor="#ED1818"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/boss"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.767"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
