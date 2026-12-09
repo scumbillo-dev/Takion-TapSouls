@@ -15,8 +15,8 @@ public class BossActivity extends AppCompatActivity {
     ImageView boss, playerBoss;
     TextView txtBossHp, txtPlayerHp;
     JugadorDAO dao;
-    Jugador jugador;
-    Boss bossObj;
+    Jugador jugador; // caballero
+    Boss bossObj; // el boss en si
     boolean peleando = true;
     boolean atacando = false;
     @Override
@@ -38,19 +38,21 @@ public class BossActivity extends AppCompatActivity {
         dao = new JugadorDAO(this);
         jugador = dao.cargar();
         bossObj = new DemonBoss();
-
+        //visuales
         Animador.reproducir(boss, bossObj.animIdle);
         Animador.reproducir(playerBoss, R.drawable.idle_anim);
         actualizarBarras();
-
+        //onclick
         findViewById(R.id.main).setOnClickListener(v -> golpearBoss());
+        // pelea
         iniciarAtaquesBoss();
+
 
 
     }//on create
 
     private void golpearBoss() {
-        if (!peleando || atacando) return;
+        if (!peleando || atacando) return; // misma logica que en el main
         atacando = true;
         Animador.reproducir(playerBoss, R.drawable.attack_anim);
         Animador.reproducir(boss, bossObj.animHurt);

@@ -8,6 +8,7 @@ public class Boss extends Entity {
     public Boss(String nombre, double vidaMax, double dano,
                 int animIdle, int animHurt, int animDeath, int animAttack) {
         super(nombre, vidaMax, dano);
+        //sus animaciones
         this.animIdle = animIdle;
         this.animHurt = animHurt;
         this.animDeath = animDeath;

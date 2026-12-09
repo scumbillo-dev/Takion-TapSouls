@@ -20,7 +20,7 @@ public class Entity {
 
     public boolean estaMuerto() {
         return vida <= 0;
-    }
+    } // ayuda a boss activity a saber si ha muerto una entidad
 
     public double getDano() {
         return dano;
