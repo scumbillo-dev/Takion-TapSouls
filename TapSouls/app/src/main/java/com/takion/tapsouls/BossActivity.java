@@ -54,10 +54,10 @@ public class BossActivity extends AppCompatActivity {
     private void golpearBoss() {
         if (!peleando || atacando) return; // misma logica que en el main
         atacando = true;
-        Animador.reproducir(playerBoss, R.drawable.attack_anim);
-        Animador.reproducir(boss, bossObj.animHurt);
-        bossObj.recibirDano(jugador.getDano());
-        actualizarBarras();
+        Animador.reproducir(playerBoss, R.drawable.attack_anim); // ataque del jugador
+        Animador.reproducir(boss, bossObj.animHurt); // animacion del boss recibiendo daño
+        bossObj.recibirDano(jugador.getDano()); //el boss recibe daño a traves del metodo del jugador
+        actualizarBarras(); // muy obvio
         playerBoss.postDelayed(() -> {
             Animador.reproducir(playerBoss, R.drawable.idle_anim);
             atacando = false;
