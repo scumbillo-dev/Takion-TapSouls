@@ -21,7 +21,7 @@ public class Boss extends Entity {
             j.damageBase += 2;      return "+2 de daño permanente";
         }
         else if (premio == 1) {
-            j.multiplicador *= 1.5; return "x1.5 multiplicador";
+            j.damageBase += 5; return "+5 de daño permanente";
         }
         else{
             j.oro += 500;

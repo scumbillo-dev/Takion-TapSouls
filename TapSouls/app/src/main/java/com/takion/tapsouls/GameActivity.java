@@ -162,6 +162,7 @@ public class GameActivity extends AppCompatActivity {
         txtOro.setText(String.valueOf((long) jugador.oro));
     }
     private void mostrarRanking(){
+        dao.guardar(jugador); //guarda para volcar el oro  al shared preferences
         //hilo principal
         new Thread(() -> {
             Usuarios usuarios = new Usuarios(this);

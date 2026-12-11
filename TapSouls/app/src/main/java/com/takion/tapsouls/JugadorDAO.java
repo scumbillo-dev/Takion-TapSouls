@@ -18,7 +18,6 @@ public class JugadorDAO {
         editor.putString("nombre_usuario", j.nombre);
         editor.putString("oro_valor", String.valueOf(j.oro));
         editor.putString("dano_base", String.valueOf(j.damageBase));
-        editor.putString("multiplicador", String.valueOf(j.multiplicador));
         editor.apply();
     }
 
@@ -27,7 +26,6 @@ public class JugadorDAO {
         double oro = Double.parseDouble(prefs.getString("oro_valor", "0"));
         Jugador j = new Jugador(nombre, oro);
         j.damageBase = Double.parseDouble(prefs.getString("dano_base", "1.0"));
-        j.multiplicador = Double.parseDouble(prefs.getString("multiplicador", "1.0"));
         return j;
     }
 
