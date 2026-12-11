@@ -44,7 +44,7 @@ public class GameActivity extends AppCompatActivity {
 
 
         txtOro = findViewById(R.id.txtOro);
-        dao = new JugadorDAO(this);
+        dao = new JugadorDAO(this, new Usuarios(this).getActual());
         jugador = dao.cargar(); //cargar los datos del jugador
         //mejoras
         mejoras = new ArrayList<>();
@@ -82,6 +82,9 @@ public class GameActivity extends AppCompatActivity {
         findViewById(R.id.btnBosses).setOnClickListener(v -> abrirMenuBosses()); //onclick del menu de bosses
         mejorarAfilar.setOnClickListener(v -> { comprarMejora(mejoras.get(0)); refrescarTienda(); });
         mejorarCritico.setOnClickListener(v -> { comprarMejora(mejoras.get(1)); refrescarTienda(); });
+
+        //metodo del ranking
+        findViewById(R.id.btnRanking).setOnClickListener(v -> mostrarRanking());
     }//on create
 
     @Override
@@ -158,5 +161,34 @@ public class GameActivity extends AppCompatActivity {
         jugador = dao.cargar();
         txtOro.setText(String.valueOf((long) jugador.oro));
     }
+    private void mostrarRanking(){
+        //hilo principal
+        new Thread(() -> {
+            Usuarios usuarios = new Usuarios(this);
+            List<Jugador> lista = new ArrayList<>();
+            for(String nombre : usuarios.getLista()){
+                JugadorDAO dao = new JugadorDAO(this, nombre);
+                lista.add(dao.cargar());
+            }
+            lista.sort((a,b)-> Double.compare(b.oro, a.oro));
+
+            StringBuilder sb = new StringBuilder();
+            int pos = 1;
+            for(Jugador j : lista){
+                sb.append(pos).append(". ").append(j.nombre).append(" - ").append((long) j.oro).append(" oro\n");
+                pos++;
+            }
+            final String resultado = sb.length()== 0 ? "No hay usuarios todavia" : sb.toString();
+            //segundo hilo para mostrar la interfaz
+            runOnUiThread(()-> {
+                new AlertDialog.Builder(this)
+                        .setTitle("Ranking (por oro)")
+                        .setMessage(resultado)
+                        .setPositiveButton("Cerrar", null)
+                        .show();
+            });
+        }).start();
+
+    }//mostrar ranking
 
 }//game activity

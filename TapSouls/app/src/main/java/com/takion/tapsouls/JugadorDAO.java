@@ -6,11 +6,11 @@ import android.content.SharedPreferences;
 import java.util.List;
 
 public class JugadorDAO {
-    private static final String ARCHIVO = "datos_juego";
+    private static final String ARCHIVO = "datos_";
     private final SharedPreferences prefs;
 
-    public JugadorDAO(Context context) {
-        prefs = context.getSharedPreferences(ARCHIVO, Context.MODE_PRIVATE);
+    public JugadorDAO(Context context, String usuario) {
+        prefs = context.getSharedPreferences(ARCHIVO + usuario, Context.MODE_PRIVATE);
     }
 
     public void guardar(Jugador j) {

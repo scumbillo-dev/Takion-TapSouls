@@ -58,8 +58,12 @@ public class NombreActivity extends AppCompatActivity {
     }//validador de nombre
 
     private void guardarContinuar(String texto){
-        SharedPreferences prefs = getSharedPreferences("datos_juego", MODE_PRIVATE);
-        prefs.edit().putString("nombre_usuario", texto).apply(); //agrega el campo del nombre de usuario + el nombre de usuario que dio el user
+        Usuarios usuarios = new Usuarios(this);
+        usuarios.registrar(texto);   // lo anade a la lista de usuarios
+        usuarios.setActual(texto);   // lo marca como el usuario que juega
+
+        JugadorDAO dao = new JugadorDAO(this, texto);
+        dao.guardar(new Jugador(texto, 0));   // crea su archivo con oro inicial
 
         startActivity(new Intent(NombreActivity.this, GameActivity.class));
         finish();

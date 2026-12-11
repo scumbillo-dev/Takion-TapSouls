@@ -35,7 +35,7 @@ public class BossActivity extends AppCompatActivity {
         txtBossHp = findViewById(R.id.txtBossHp);
         txtPlayerHp = findViewById(R.id.txtPlayerHp);
 
-        dao = new JugadorDAO(this);
+        dao = new JugadorDAO(this, new Usuarios(this).getActual());
         jugador = dao.cargar();
         bossObj = new DemonBoss();
         //visuales
